@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 16px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    button:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+    #status {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 4px;
+      display: none;
+    }
+    #status.success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    #status.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    #status.running {
+      background-color: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+    .tier-info {
+      font-size: 12px;
+      color: #666;
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #f5f5f5;
+      border-radius: 4px;
+    }
+    .tiers-container {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .tiers-container-title {
+      font-weight: bold;
+      margin-bottom: 5px;
+      display: block;
+    }
+    .tier-option {
+      display: flex;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+    .tier-option input {
+      width: auto;
+      margin: 0 6px 0 0;
+      padding: 0;
+    }
+    #platform-info {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Price Tier Automation</h2>
+  
+  <div id="platform-info" style="margin-bottom: 10px; padding: 8px; background-color: #e3f2fd; border-radius: 4px; font-size: 12px; display: none;">
+    <strong>Platform:</strong> <span id="platform-name">Detecting...</span>
+  </div>
+  
+  <label for="basePrice">Base USD Price:</label>
+  <input type="number" id="basePrice" value="20" min="0" step="0.01">
+
+  <div class="tiers-container">
+    <span class="tiers-container-title">Select tiers to run:</span>
+    <label class="tier-option">
+      <input type="checkbox" id="tier1_110" checked>
+      Tier 1 (110%)
+    </label>
+    <label class="tier-option">
+      <input type="checkbox" id="tier2_100" checked>
+      Tier 2 (100%)
+    </label>
+    <label class="tier-option">
+      <input type="checkbox" id="tier3_85" checked>
+      Tier 3 (85%)
+    </label>
+    <label class="tier-option">
+      <input type="checkbox" id="tier4_70" checked>
+      Tier 4 (70%)
+    </label>
+    <label class="tier-option">
+      <input type="checkbox" id="tier5_60" checked>
+      Tier 5 (60%)
+    </label>
+    <label class="tier-option">
+      <input type="checkbox" id="tier6_50" checked>
+      Tier 6 (50%)
+    </label>
+    <label class="tier-option">
+      <input type="checkbox" id="tier7_40" checked>
+      Tier 7 (40%)
+    </label>
+    <label class="tier-option">
+      <input type="checkbox" id="tier8_30" checked>
+      Tier 8 (30%)
+    </label>
+    <label class="tier-option">
+      <input type="checkbox" id="tier9_25" checked>
+      Tier 9 (25%)
+    </label>
+    <label class="tier-option">
+      <input type="checkbox" id="tier10_20" checked>
+      Tier 10 (20%)
+    </label>
+  </div>
+  
+  <button id="startButton">Start Price Update</button>
+  
+  <div id="status"></div>
+  
+  <div class="tier-info">
+    <strong>Tiers:</strong><br>
+    &bull; Tier 1: 110% (7 countries)<br>
+    &bull; Tier 2: 100% (12 countries)<br>
+    &bull; Tier 3: 85% (7 countries)<br>
+    &bull; Tier 4-10: 70%-20%<br>
+    <br>
+    <small>Total: ~200 countries</small>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
+
+
