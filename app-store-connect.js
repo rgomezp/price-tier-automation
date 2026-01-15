@@ -65,21 +65,133 @@ function runAppStoreConnectAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
     return `$${roundedPrice}.99`;
   }
 
+  function deselectAllCountries() {
+    // Explicitly uncheck all country checkboxes (more robust than relying on "None" button)
+    const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+    let deselectedCount = 0;
+    
+    allCheckboxes.forEach(checkbox => {
+      // Skip if it's not a country checkbox (country codes are 3 uppercase letters)
+      const id = checkbox.id;
+      if (id && /^[A-Z]{3}$/.test(id) && checkbox.checked) {
+        checkbox.click();
+        deselectedCount++;
+      }
+    });
+    
+    console.log(`  Deselected ${deselectedCount} countries`);
+    return deselectedCount;
+  }
+
   function selectCountries(countryCodes) {
     console.log('Selecting countries...');
     let selectedCount = 0;
+    const notFound = [];
 
     countryCodes.forEach(code => {
       const checkbox = document.querySelector(`input[type="checkbox"][id="${code}"]`);
-      if (checkbox && !checkbox.checked) {
-        checkbox.click();
-        selectedCount++;
-        console.log(`  ✓ Selected: ${code}`);
+      if (checkbox) {
+        if (!checkbox.checked) {
+          checkbox.click();
+          selectedCount++;
+          console.log(`  ✓ Selected: ${code}`);
+        } else {
+          console.log(`  ⚠️ Already checked: ${code}`);
+        }
+      } else {
+        notFound.push(code);
       }
     });
 
+    if (notFound.length > 0) {
+      console.log(`  ⚠️ Could not find checkboxes for: ${notFound.join(', ')}`);
+    }
+
     console.log(`Selected ${selectedCount} countries`);
     return selectedCount;
+  }
+
+  function validateSelectedCountries(expectedCodes) {
+    // Get all currently checked country checkboxes
+    const checkedBoxes = document.querySelectorAll('input[type="checkbox"]:checked');
+    const checkedCodes = [];
+    
+    checkedBoxes.forEach(checkbox => {
+      const id = checkbox.id;
+      // Only count 3-letter uppercase IDs (country codes)
+      if (id && /^[A-Z]{3}$/.test(id)) {
+        checkedCodes.push(id);
+      }
+    });
+
+    const expectedSet = new Set(expectedCodes);
+    const checkedSet = new Set(checkedCodes);
+
+    const unexpected = checkedCodes.filter(code => !expectedSet.has(code));
+    const missing = expectedCodes.filter(code => !checkedSet.has(code));
+
+    // Only fail if there are UNEXPECTED countries (missing is OK)
+    if (unexpected.length > 0) {
+      console.error('❌ Country selection mismatch!');
+      console.error(`  Unexpected countries selected: ${unexpected.join(', ')}`);
+      if (missing.length > 0) {
+        console.log(`  ⚠️ Missing countries (OK): ${missing.join(', ')}`);
+      }
+      return { valid: false, unexpected, missing, checked: checkedCodes };
+    }
+
+    if (missing.length > 0) {
+      console.log(`  ⚠️ Missing countries (OK): ${missing.join(', ')}`);
+    }
+
+    console.log(`  ✓ Validated: ${checkedCodes.length} countries selected (no unexpected)`);
+    return { valid: true, checked: checkedCodes };
+  }
+
+  function validateConfirmationTable(expectedCodes) {
+    // Parse the confirmation table in step 9 to extract country codes from hidden inputs
+    // Hidden inputs contain base64 encoded JSON like: {"s":"...","t":"BWA","p":"..."}
+    // where "t" is the territory/country code
+    
+    const hiddenInputs = document.querySelectorAll('table input[type="hidden"]');
+    const foundCodes = [];
+
+    hiddenInputs.forEach(input => {
+      try {
+        const decoded = atob(input.value);
+        const parsed = JSON.parse(decoded);
+        if (parsed.t && /^[A-Z]{3}$/.test(parsed.t)) {
+          foundCodes.push(parsed.t);
+        }
+      } catch (e) {
+        // Skip invalid inputs
+      }
+    });
+
+    const expectedSet = new Set(expectedCodes);
+    const foundSet = new Set(foundCodes);
+
+    const unexpected = foundCodes.filter(code => !expectedSet.has(code));
+    const missing = expectedCodes.filter(code => !foundSet.has(code));
+
+    console.log(`  Found ${foundCodes.length} countries in confirmation table: ${foundCodes.join(', ')}`);
+
+    // Only fail if there are UNEXPECTED countries (missing is OK)
+    if (unexpected.length > 0) {
+      console.error('❌ Confirmation table mismatch!');
+      console.error(`  Unexpected countries in table: ${unexpected.join(', ')}`);
+      if (missing.length > 0) {
+        console.log(`  ⚠️ Missing countries from table (OK): ${missing.join(', ')}`);
+      }
+      return { valid: false, unexpected, missing, found: foundCodes };
+    }
+
+    if (missing.length > 0) {
+      console.log(`  ⚠️ Missing countries from table (OK): ${missing.join(', ')}`);
+    }
+
+    console.log(`  ✓ Confirmation table validated: ${foundCodes.length} countries (no unexpected)`);
+    return { valid: true, found: foundCodes };
   }
 
   async function clickPriceButton(targetPrice) {
@@ -220,17 +332,21 @@ function runAppStoreConnectAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
     addButton.click();
     await wait(1000);
 
-    // Step 2: Click "None" to deselect all
-    console.log('\nStep 2: Clicking "None" button...');
+    // Step 2: Click "None" to deselect all, then explicitly verify all are deselected
+    console.log('\nStep 2: Deselecting all countries...');
     const noneButton = Array.from(document.querySelectorAll('button')).find(btn =>
       btn.textContent.trim() === 'None'
     );
-    if (!noneButton) {
-      console.error('❌ Could not find "None" button');
-      return false;
+    if (noneButton) {
+      noneButton.click();
+      await wait(500);
+    } else {
+      console.log('  ⚠️ "None" button not found, will manually deselect all...');
     }
-    noneButton.click();
-    await wait(500);
+    
+    // Explicitly deselect all countries (more robust than relying on "None" button)
+    deselectAllCountries();
+    await wait(300);
 
     // Step 3: Select countries
     console.log('\nStep 3: Selecting countries...');
@@ -240,6 +356,22 @@ function runAppStoreConnectAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
       return false;
     }
     await wait(500);
+
+    // Step 3b: Validate country selection
+    console.log('\nStep 3b: Validating country selection...');
+    const selectionValidation = validateSelectedCountries(tierData.countries);
+    if (!selectionValidation.valid) {
+      console.error('❌ Country selection validation failed! Aborting tier...');
+      // Click Cancel to abort
+      const cancelButton = Array.from(document.querySelectorAll('button')).find(btn =>
+        btn.textContent.trim() === 'Cancel'
+      );
+      if (cancelButton) {
+        cancelButton.click();
+        await wait(500);
+      }
+      return false;
+    }
 
     // Step 4: Click "Next"
     console.log('\nStep 4: Clicking "Next" button...');
@@ -280,12 +412,38 @@ function runAppStoreConnectAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
     }
     nextButton2.click();
 
-    // Wait 3 seconds for the page to load before moving to step 9
+    // Wait for the page to load before moving to step 9
     console.log('⏳ Waiting 6 seconds for page to load...');
     await wait(6000);
 
-    // Step 9: Click "Next" again
-    console.log('\nStep 9: Clicking "Next" button again...');
+    // Step 9: Validate confirmation table before proceeding
+    console.log('\nStep 9: Validating confirmation table...');
+    const confirmationValidation = validateConfirmationTable(tierData.countries);
+    if (!confirmationValidation.valid) {
+      console.error('❌ Confirmation table validation failed!');
+      console.error('  This tier will NOT be submitted to prevent incorrect pricing.');
+      // Click Cancel/Back to abort
+      const cancelButton = Array.from(document.querySelectorAll('button')).find(btn =>
+        btn.textContent.trim() === 'Cancel' || btn.textContent.trim() === 'Back'
+      );
+      if (cancelButton) {
+        console.log('  Clicking Cancel/Back to abort...');
+        cancelButton.click();
+        await wait(1000);
+        // May need to click again to fully exit the modal
+        const cancelButton2 = Array.from(document.querySelectorAll('button')).find(btn =>
+          btn.textContent.trim() === 'Cancel'
+        );
+        if (cancelButton2) {
+          cancelButton2.click();
+          await wait(500);
+        }
+      }
+      return false;
+    }
+
+    // Step 9b: Click "Next" again
+    console.log('\nStep 9b: Clicking "Next" button...');
     const nextButton3 = Array.from(document.querySelectorAll('button[type="button"]')).find(btn =>
       btn.textContent.trim() === 'Next'
     );
