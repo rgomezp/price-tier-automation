@@ -30,7 +30,9 @@ function runAppStoreConnectAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
     },
     tier7_40: {
       multiplier: 0.40,
-      countries: ['AND', 'MCO', 'SMR', 'VAT', 'LIE', 'XKX', 'COL', 'PER', 'ECU', 'DOM', 'JAM', 'ZAF', 'BWA', 'NAM', 'JOR', 'LBN', 'IRN']
+      // NOTE: 'NAM' removed - App Store Connect uses 'NAM' for "North America" region group (US+Canada), not Namibia
+      // Namibia may need a different code or may not be available separately
+      countries: ['AND', 'MCO', 'SMR', 'VAT', 'LIE', 'XKX', 'COL', 'PER', 'ECU', 'DOM', 'JAM', 'ZAF', 'BWA', 'JOR', 'LBN', 'IRN']
     },
     tier8_30: {
       multiplier: 0.30,
@@ -334,6 +336,7 @@ function runAppStoreConnectAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
 
     // Step 2: Click "None" to deselect all, then explicitly verify all are deselected
     console.log('\nStep 2: Deselecting all countries...');
+
     const noneButton = Array.from(document.querySelectorAll('button')).find(btn =>
       btn.textContent.trim() === 'None'
     );
@@ -350,6 +353,7 @@ function runAppStoreConnectAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
 
     // Step 3: Select countries
     console.log('\nStep 3: Selecting countries...');
+
     const selectedCount = selectCountries(tierData.countries);
     if (selectedCount === 0) {
       console.log('⚠️ No countries selected, skipping tier');
