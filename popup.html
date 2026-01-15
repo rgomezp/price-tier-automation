@@ -94,15 +94,43 @@
       text-decoration: underline;
     }
     .tier-option {
-      display: flex;
-      align-items: center;
       margin-bottom: 4px;
       font-size: 12px;
+    }
+    .tier-option label {
+      display: flex;
+      align-items: center;
     }
     .tier-option input {
       width: auto;
       margin: 0 6px 0 0;
       padding: 0;
+    }
+    .tier-expand {
+      font-weight: normal;
+      font-size: 11px;
+      color: #007bff;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .tier-expand:hover {
+      text-decoration: underline;
+    }
+    .tier-countries {
+      display: none;
+      margin-left: 20px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+      padding: 8px;
+      background-color: #f8f9fa;
+      border-left: 2px solid #007bff;
+      font-size: 11px;
+      line-height: 1.6;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .tier-countries.expanded {
+      display: block;
     }
     #platform-info {
       margin-bottom: 10px;
@@ -124,46 +152,86 @@
       <span>Select tiers to run:</span>
       <span id="deselectAllTiers" class="tiers-deselect-all">Deselect all</span>
     </span>
-    <label class="tier-option">
-      <input type="checkbox" id="tier1_110" checked>
-      Tier 1 (110%)
-    </label>
-    <label class="tier-option">
-      <input type="checkbox" id="tier2_100" checked>
-      Tier 2 (100%)
-    </label>
-    <label class="tier-option">
-      <input type="checkbox" id="tier3_85" checked>
-      Tier 3 (85%)
-    </label>
-    <label class="tier-option">
-      <input type="checkbox" id="tier4_70" checked>
-      Tier 4 (70%)
-    </label>
-    <label class="tier-option">
-      <input type="checkbox" id="tier5_60" checked>
-      Tier 5 (60%)
-    </label>
-    <label class="tier-option">
-      <input type="checkbox" id="tier6_50" checked>
-      Tier 6 (50%)
-    </label>
-    <label class="tier-option">
-      <input type="checkbox" id="tier7_40" checked>
-      Tier 7 (40%)
-    </label>
-    <label class="tier-option">
-      <input type="checkbox" id="tier8_30" checked>
-      Tier 8 (30%)
-    </label>
-    <label class="tier-option">
-      <input type="checkbox" id="tier9_25" checked>
-      Tier 9 (25%)
-    </label>
-    <label class="tier-option">
-      <input type="checkbox" id="tier10_20" checked>
-      Tier 10 (20%)
-    </label>
+    <div class="tier-option">
+      <label>
+        <input type="checkbox" id="tier1_110" checked>
+        Tier 1 (110%)
+        <span class="tier-expand" data-tier="tier1_110">Expand</span>
+      </label>
+      <div class="tier-countries" id="tier1_110-countries"></div>
+    </div>
+    <div class="tier-option">
+      <label>
+        <input type="checkbox" id="tier2_100" checked>
+        Tier 2 (100%)
+        <span class="tier-expand" data-tier="tier2_100">Expand</span>
+      </label>
+      <div class="tier-countries" id="tier2_100-countries"></div>
+    </div>
+    <div class="tier-option">
+      <label>
+        <input type="checkbox" id="tier3_85" checked>
+        Tier 3 (85%)
+        <span class="tier-expand" data-tier="tier3_85">Expand</span>
+      </label>
+      <div class="tier-countries" id="tier3_85-countries"></div>
+    </div>
+    <div class="tier-option">
+      <label>
+        <input type="checkbox" id="tier4_70" checked>
+        Tier 4 (70%)
+        <span class="tier-expand" data-tier="tier4_70">Expand</span>
+      </label>
+      <div class="tier-countries" id="tier4_70-countries"></div>
+    </div>
+    <div class="tier-option">
+      <label>
+        <input type="checkbox" id="tier5_60" checked>
+        Tier 5 (60%)
+        <span class="tier-expand" data-tier="tier5_60">Expand</span>
+      </label>
+      <div class="tier-countries" id="tier5_60-countries"></div>
+    </div>
+    <div class="tier-option">
+      <label>
+        <input type="checkbox" id="tier6_50" checked>
+        Tier 6 (50%)
+        <span class="tier-expand" data-tier="tier6_50">Expand</span>
+      </label>
+      <div class="tier-countries" id="tier6_50-countries"></div>
+    </div>
+    <div class="tier-option">
+      <label>
+        <input type="checkbox" id="tier7_40" checked>
+        Tier 7 (40%)
+        <span class="tier-expand" data-tier="tier7_40">Expand</span>
+      </label>
+      <div class="tier-countries" id="tier7_40-countries"></div>
+    </div>
+    <div class="tier-option">
+      <label>
+        <input type="checkbox" id="tier8_30" checked>
+        Tier 8 (30%)
+        <span class="tier-expand" data-tier="tier8_30">Expand</span>
+      </label>
+      <div class="tier-countries" id="tier8_30-countries"></div>
+    </div>
+    <div class="tier-option">
+      <label>
+        <input type="checkbox" id="tier9_25" checked>
+        Tier 9 (25%)
+        <span class="tier-expand" data-tier="tier9_25">Expand</span>
+      </label>
+      <div class="tier-countries" id="tier9_25-countries"></div>
+    </div>
+    <div class="tier-option">
+      <label>
+        <input type="checkbox" id="tier10_20" checked>
+        Tier 10 (20%)
+        <span class="tier-expand" data-tier="tier10_20">Expand</span>
+      </label>
+      <div class="tier-countries" id="tier10_20-countries"></div>
+    </div>
   </div>
   
   <button id="startButton">Start Price Update</button>

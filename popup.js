@@ -149,3 +149,58 @@ if (deselectAllTiersEl) {
     });
   });
 }
+
+// Tier country mappings (matching app-store-connect.js)
+const tierCountries = {
+  tier1_110: ['CHE', 'NOR', 'ISL', 'LUX', 'QAT', 'ARE', 'KWT'],
+  tier2_100: ['USA', 'AUS', 'DNK', 'SWE', 'NLD', 'DEU', 'AUT', 'BEL', 'FIN', 'IRL', 'SGP', 'HKG', 'BRN', 'MAC'],
+  tier3_85: ['GBR', 'FRA', 'CAN', 'JPN', 'KOR', 'NZL', 'ISR'],
+  tier4_70: ['ITA', 'ESP', 'SAU', 'BHR', 'OMN', 'TWN', 'PRT', 'GRC', 'CYP', 'MLT'],
+  tier5_60: ['EST', 'CZE', 'SVN', 'LTU', 'LVA', 'SVK', 'POL', 'HRV', 'HUN', 'CHL', 'URY', 'CRI', 'PAN'],
+  tier6_50: ['ROU', 'BGR', 'SRB', 'MNE', 'MKD', 'ALB', 'BIH', 'RUS', 'BLR', 'UKR', 'MDA', 'TUR', 'MEX', 'BRA', 'ARG', 'CHN', 'MYS', 'THA'],
+  tier7_40: ['XKS', 'COL', 'PER', 'ECU', 'DOM', 'JAM', 'ZAF', 'BWA', 'JOR', 'LBN', 'AIA', 'ATG', 'BMU', 'CYM', 'DMA', 'GRD', 'KNA', 'LCA', 'MSR', 'TCA', 'VCT', 'VGB'],
+  tier8_30: ['BOL', 'PRY', 'SLV', 'GTM', 'HND', 'NIC', 'TTO', 'BRB', 'BHS', 'GUY', 'SUR', 'BLZ', 'VEN', 'VNM', 'IDN', 'PHL', 'KHM', 'LAO', 'MMR', 'LKA', 'MNG', 'KAZ', 'UZB', 'KGZ', 'TJK', 'TKM', 'AZE', 'ARM', 'GEO', 'EGY', 'MAR', 'DZA', 'TUN', 'LBY', 'MUS', 'SYC'],
+  tier9_25: ['IND', 'PAK', 'NPL', 'BTN', 'MDV', 'AFG', 'IRQ', 'YEM', 'KEN', 'TZA', 'UGA', 'RWA', 'GHA', 'NGA', 'SEN', 'CIV', 'CMR', 'AGO', 'ZMB', 'ZWE', 'MOZ', 'MDG', 'MWI', 'BEN', 'BFA', 'MLI', 'NER', 'TCD', 'MRT', 'GAB', 'COG', 'COD', 'CAF', 'SWZ'],
+  tier10_20: ['GNB', 'SLE', 'LBR', 'GMB', 'STP', 'CPV', 'PNG', 'FJI', 'SLB', 'VUT', 'TON', 'FSM', 'PLW', 'NRU']
+};
+
+// Initialize tier expand functionality
+function initializeTierExpand() {
+  // Populate country lists
+  Object.keys(tierCountries).forEach(tierId => {
+    const countriesDiv = document.getElementById(`${tierId}-countries`);
+    if (countriesDiv) {
+      const countries = tierCountries[tierId];
+      countriesDiv.textContent = countries.join(', ');
+    }
+  });
+
+  // Add click handlers for expand links
+  document.querySelectorAll('.tier-expand').forEach(expandLink => {
+    expandLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation(); // Prevent triggering the checkbox
+      const tierId = expandLink.getAttribute('data-tier');
+      const countriesDiv = document.getElementById(`${tierId}-countries`);
+      
+      if (countriesDiv) {
+        const isExpanded = countriesDiv.classList.contains('expanded');
+        if (isExpanded) {
+          countriesDiv.classList.remove('expanded');
+          expandLink.textContent = 'Expand';
+        } else {
+          countriesDiv.classList.add('expanded');
+          expandLink.textContent = 'Collapse';
+        }
+      }
+    });
+  });
+}
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeTierExpand);
+} else {
+  // DOM is already loaded
+  initializeTierExpand();
+}
