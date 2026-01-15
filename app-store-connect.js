@@ -30,9 +30,9 @@ function runAppStoreConnectAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
     },
     tier7_40: {
       multiplier: 0.40,
-      // NOTE: 'NAM' removed - App Store Connect uses 'NAM' for "North America" region group (US+Canada), not Namibia
-      // Namibia may need a different code or may not be available separately
-      countries: ['AND', 'MCO', 'SMR', 'VAT', 'LIE', 'XKX', 'COL', 'PER', 'ECU', 'DOM', 'JAM', 'ZAF', 'BWA', 'JOR', 'LBN', 'IRN']
+      // NOTE: 'NAM' removed - App Store Connect uses 'NAM' for "North America" region group (US+Canada), not Namibia.
+      // Kosovo uses 'XKS' in the UI (not 'XKX').
+      countries: ['AND', 'MCO', 'SMR', 'VAT', 'LIE', 'XKS', 'COL', 'PER', 'ECU', 'DOM', 'JAM', 'ZAF', 'BWA', 'JOR', 'LBN', 'IRN']
     },
     tier8_30: {
       multiplier: 0.30,
