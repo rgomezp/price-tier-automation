@@ -138,3 +138,14 @@ function showStatus(message, type) {
   status.className = type;
   status.style.display = 'block';
 }
+
+// Deselect all tiers in the popup modal
+const deselectAllTiersEl = document.getElementById('deselectAllTiers');
+if (deselectAllTiersEl) {
+  deselectAllTiersEl.addEventListener('click', () => {
+    const checkboxes = document.querySelectorAll('.tier-option input[type="checkbox"]');
+    checkboxes.forEach(cb => {
+      cb.checked = false;
+    });
+  });
+}

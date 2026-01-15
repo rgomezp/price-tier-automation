@@ -80,7 +80,18 @@
     .tiers-container-title {
       font-weight: bold;
       margin-bottom: 5px;
-      display: block;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tiers-deselect-all {
+      font-weight: normal;
+      font-size: 11px;
+      color: #007bff;
+      cursor: pointer;
+    }
+    .tiers-deselect-all:hover {
+      text-decoration: underline;
     }
     .tier-option {
       display: flex;
@@ -109,7 +120,10 @@
   <input type="number" id="basePrice" value="20" min="0" step="0.01">
 
   <div class="tiers-container">
-    <span class="tiers-container-title">Select tiers to run:</span>
+    <span class="tiers-container-title">
+      <span>Select tiers to run:</span>
+      <span id="deselectAllTiers" class="tiers-deselect-all">Deselect all</span>
+    </span>
     <label class="tier-option">
       <input type="checkbox" id="tier1_110" checked>
       Tier 1 (110%)
