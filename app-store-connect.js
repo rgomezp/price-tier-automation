@@ -10,7 +10,7 @@ function runAppStoreConnectAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
     },
     tier2_100: {
       multiplier: 1.0,
-      countries: ['USA', 'AUS', 'DNK', 'SWE', 'NLD', 'DEU', 'AUT', 'BEL', 'FIN', 'IRL', 'SGP', 'HKG']
+      countries: ['USA', 'AUS', 'DNK', 'SWE', 'NLD', 'DEU', 'AUT', 'BEL', 'FIN', 'IRL', 'SGP', 'HKG', 'BRN', 'MAC'] // Added: Brunei, Macau
     },
     tier3_85: {
       multiplier: 0.85,
@@ -32,19 +32,25 @@ function runAppStoreConnectAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
       multiplier: 0.40,
       // NOTE: 'NAM' removed - App Store Connect uses 'NAM' for "North America" region group (US+Canada), not Namibia.
       // Kosovo uses 'XKS' in the UI (not 'XKX').
-      countries: ['AND', 'MCO', 'SMR', 'VAT', 'LIE', 'XKS', 'COL', 'PER', 'ECU', 'DOM', 'JAM', 'ZAF', 'BWA', 'JOR', 'LBN', 'IRN']
+      // Removed unavailable: AND, MCO, SMR, VAT, LIE, IRN (not in App Store Connect)
+      // Added Caribbean islands: AIA, ATG, BMU, CYM, DMA, GRD, KNA, LCA, MSR, TCA, VCT, VGB
+      countries: ['XKS', 'COL', 'PER', 'ECU', 'DOM', 'JAM', 'ZAF', 'BWA', 'JOR', 'LBN', 'AIA', 'ATG', 'BMU', 'CYM', 'DMA', 'GRD', 'KNA', 'LCA', 'MSR', 'TCA', 'VCT', 'VGB']
     },
     tier8_30: {
       multiplier: 0.30,
-      countries: ['BOL', 'PRY', 'SLV', 'GTM', 'HND', 'NIC', 'CUB', 'HTI', 'TTO', 'BRB', 'BHS', 'GUY', 'SUR', 'BLZ', 'VNM', 'IDN', 'PHL', 'KHM', 'LAO', 'MMR', 'LKA', 'MNG', 'KAZ', 'UZB', 'KGZ', 'TJK', 'TKM', 'AZE', 'ARM', 'GEO', 'EGY', 'MAR', 'DZA', 'TUN', 'LBY', 'MUS', 'SYC']
+      // Removed unavailable: CUB, HTI (not in App Store Connect)
+      // Added: VEN (Venezuela)
+      countries: ['BOL', 'PRY', 'SLV', 'GTM', 'HND', 'NIC', 'TTO', 'BRB', 'BHS', 'GUY', 'SUR', 'BLZ', 'VEN', 'VNM', 'IDN', 'PHL', 'KHM', 'LAO', 'MMR', 'LKA', 'MNG', 'KAZ', 'UZB', 'KGZ', 'TJK', 'TKM', 'AZE', 'ARM', 'GEO', 'EGY', 'MAR', 'DZA', 'TUN', 'LBY', 'MUS', 'SYC']
     },
     tier9_25: {
       multiplier: 0.25,
-      countries: ['IND', 'PAK', 'BGD', 'NPL', 'BTN', 'MDV', 'AFG', 'IRQ', 'SYR', 'YEM', 'PSE', 'KEN', 'TZA', 'UGA', 'RWA', 'ETH', 'GHA', 'NGA', 'SEN', 'CIV', 'CMR', 'AGO', 'ZMB', 'ZWE', 'MOZ', 'MDG', 'MWI', 'BEN', 'BFA', 'MLI', 'NER', 'TCD', 'SDN', 'SSD', 'ERI', 'DJI', 'SOM', 'MRT', 'GAB', 'COG', 'COD', 'CAF', 'BDI', 'LSO', 'SWZ', 'COM']
+      // Removed unavailable: BGD, SYR, PSE, SDN, SSD, ERI, DJI, SOM, BDI, LSO, COM, ETH (not in App Store Connect)
+      countries: ['IND', 'PAK', 'NPL', 'BTN', 'MDV', 'AFG', 'IRQ', 'YEM', 'KEN', 'TZA', 'UGA', 'RWA', 'GHA', 'NGA', 'SEN', 'CIV', 'CMR', 'AGO', 'ZMB', 'ZWE', 'MOZ', 'MDG', 'MWI', 'BEN', 'BFA', 'MLI', 'NER', 'TCD', 'MRT', 'GAB', 'COG', 'COD', 'CAF', 'SWZ']
     },
     tier10_20: {
       multiplier: 0.20,
-      countries: ['GIN', 'GNB', 'SLE', 'LBR', 'GMB', 'TGO', 'GNQ', 'STP', 'CPV', 'PRK', 'TLS', 'PNG', 'FJI', 'SLB', 'VUT', 'WSM', 'TON', 'KIR', 'FSM', 'MHL', 'PLW', 'NRU', 'TUV']
+      // Removed unavailable: PRK, TLS, TUV, WSM, KIR, MHL, GIN, GNQ, TGO (not in App Store Connect)
+      countries: ['GNB', 'SLE', 'LBR', 'GMB', 'STP', 'CPV', 'PNG', 'FJI', 'SLB', 'VUT', 'TON', 'FSM', 'PLW', 'NRU']
     }
   };
 
