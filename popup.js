@@ -139,15 +139,54 @@ function showStatus(message, type) {
   status.style.display = 'block';
 }
 
-// Deselect all tiers in the popup modal
-const deselectAllTiersEl = document.getElementById('deselectAllTiers');
-if (deselectAllTiersEl) {
-  deselectAllTiersEl.addEventListener('click', () => {
-    const checkboxes = document.querySelectorAll('.tier-option input[type="checkbox"]');
-    checkboxes.forEach(cb => {
-      cb.checked = false;
+// Update the select/deselect all button text based on checkbox state
+function updateSelectAllButton() {
+  const deselectAllTiersEl = document.getElementById('deselectAllTiers');
+  if (!deselectAllTiersEl) return;
+  
+  const checkboxes = document.querySelectorAll('.tier-option input[type="checkbox"]');
+  const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+  const allUnchecked = Array.from(checkboxes).every(cb => !cb.checked);
+  
+  if (allUnchecked) {
+    deselectAllTiersEl.textContent = 'Select all';
+  } else {
+    deselectAllTiersEl.textContent = 'Deselect all';
+  }
+}
+
+// Select/deselect all tiers in the popup modal
+function initializeSelectAllButton() {
+  const deselectAllTiersEl = document.getElementById('deselectAllTiers');
+  if (deselectAllTiersEl) {
+    deselectAllTiersEl.addEventListener('click', () => {
+      const checkboxes = document.querySelectorAll('.tier-option input[type="checkbox"]');
+      const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+      
+      // If all are checked, deselect all. Otherwise, select all.
+      checkboxes.forEach(cb => {
+        cb.checked = !allChecked;
+      });
+      
+      updateSelectAllButton();
     });
-  });
+    
+    // Update button text when individual checkboxes change
+    document.querySelectorAll('.tier-option input[type="checkbox"]').forEach(checkbox => {
+      checkbox.addEventListener('change', updateSelectAllButton);
+    });
+    
+    // Initialize button text
+    updateSelectAllButton();
+  }
+}
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeSelectAllButton);
+} else {
+  // DOM is already loaded
+  initializeSelectAllButton();
 }
 
 // Tier country mappings (matching app-store-connect.js)
