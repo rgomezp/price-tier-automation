@@ -10,7 +10,7 @@ function runPlayConsoleAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
     },
     tier2_100: {
       multiplier: 1.0,
-      countries: ['united states', 'australia', 'denmark', 'sweden', 'netherlands', 'germany', 'austria', 'belgium', 'finland', 'ireland', 'singapore', 'hong kong']
+      countries: ['united states', 'australia', 'denmark', 'sweden', 'netherlands', 'germany', 'austria', 'belgium', 'finland', 'ireland', 'singapore', 'hong kong', 'macao', 'New countries / regions (EUR)', 'New countries / regions (USD)']
     },
     tier3_85: {
       multiplier: 0.85,
@@ -22,23 +22,23 @@ function runPlayConsoleAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
     },
     tier5_60: {
       multiplier: 0.60,
-      countries: ['estonia', 'czech republic', 'slovenia', 'lithuania', 'latvia', 'slovakia', 'poland', 'croatia', 'hungary', 'chile', 'uruguay', 'costa rica', 'panama']
+      countries: ['estonia', 'czechia', 'slovenia', 'lithuania', 'latvia', 'slovakia', 'poland', 'croatia', 'hungary', 'chile', 'uruguay', 'costa rica', 'panama', 'aruba']
     },
     tier6_50: {
       multiplier: 0.50,
-      countries: ['romania', 'bulgaria', 'serbia', 'montenegro', 'north macedonia', 'albania', 'bosnia and herzegovina', 'russia', 'belarus', 'ukraine', 'moldova', 'turkey', 'mexico', 'brazil', 'argentina', 'china', 'malaysia', 'thailand']
+      countries: ['romania', 'bulgaria', 'serbia', 'montenegro', 'north macedonia', 'albania', 'bosnia & herzegovina', 'russia', 'belarus', 'ukraine', 'moldova', 'türkiye', 'mexico', 'brazil', 'argentina', 'china', 'malaysia', 'thailand']
     },
     tier7_40: {
       multiplier: 0.40,
-      countries: ['andorra', 'monaco', 'san marino', 'vatican city', 'liechtenstein', 'kosovo', 'colombia', 'peru', 'ecuador', 'dominican republic', 'jamaica', 'south africa', 'botswana', 'namibia', 'jordan', 'lebanon', 'iran']
+      countries: ['andorra', 'monaco', 'san marino', 'vatican city', 'liechtenstein', 'kosovo', 'colombia', 'peru', 'ecuador', 'dominican republic', 'jamaica', 'south africa', 'botswana', 'namibia', 'jordan', 'lebanon', 'iran', 'bermuda', 'british virgin islands', 'cayman islands', 'gibraltar', 'turks & caicos islands', 'antigua & barbuda', 'dominica', 'grenada', 'st. kitts & nevis', 'st. lucia']
     },
     tier8_30: {
       multiplier: 0.30,
-      countries: ['bolivia', 'paraguay', 'el salvador', 'guatemala', 'honduras', 'nicaragua', 'cuba', 'haiti', 'trinidad and tobago', 'barbados', 'bahamas', 'guyana', 'suriname', 'belize', 'vietnam', 'indonesia', 'philippines', 'cambodia', 'laos', 'myanmar', 'sri lanka', 'mongolia', 'kazakhstan', 'uzbekistan', 'kyrgyzstan', 'tajikistan', 'turkmenistan', 'azerbaijan', 'armenia', 'georgia', 'egypt', 'morocco', 'algeria', 'tunisia', 'libya', 'mauritius', 'seychelles']
+      countries: ['bolivia', 'paraguay', 'el salvador', 'guatemala', 'honduras', 'nicaragua', 'cuba', 'haiti', 'trinidad & tobago', 'barbados', 'bahamas', 'guyana', 'suriname', 'belize', 'venezuela', 'vietnam', 'indonesia', 'philippines', 'cambodia', 'laos', 'myanmar (burma)', 'sri lanka', 'mongolia', 'kazakhstan', 'uzbekistan', 'kyrgyzstan', 'tajikistan', 'turkmenistan', 'azerbaijan', 'armenia', 'georgia', 'egypt', 'morocco', 'algeria', 'tunisia', 'libya', 'mauritius', 'seychelles']
     },
     tier9_25: {
       multiplier: 0.25,
-      countries: ['india', 'pakistan', 'bangladesh', 'nepal', 'bhutan', 'maldives', 'afghanistan', 'iraq', 'syria', 'yemen', 'palestine', 'kenya', 'tanzania', 'uganda', 'rwanda', 'ethiopia', 'ghana', 'nigeria', 'senegal', 'ivory coast', 'cameroon', 'angola', 'zambia', 'zimbabwe', 'mozambique', 'madagascar', 'malawi', 'benin', 'burkina faso', 'mali', 'niger', 'chad', 'sudan', 'south sudan', 'eritrea', 'djibouti', 'somalia', 'mauritania', 'gabon', 'republic of the congo', 'democratic republic of the congo', 'central african republic', 'burundi', 'lesotho', 'eswatini', 'comoros']
+      countries: ['india', 'pakistan', 'bangladesh', 'nepal', 'bhutan', 'maldives', 'afghanistan', 'iraq', 'syria', 'yemen', 'palestine', 'kenya', 'tanzania', 'uganda', 'rwanda', 'ethiopia', 'ghana', 'nigeria', 'senegal', "Côte d'Ivoire", 'cameroon', 'angola', 'zambia', 'zimbabwe', 'mozambique', 'madagascar', 'malawi', 'benin', 'burkina faso', 'mali', 'niger', 'chad', 'sudan', 'south sudan', 'eritrea', 'djibouti', 'somalia', 'mauritania', 'gabon', 'congo - brazzaville', 'congo - kinshasa', 'central african republic', 'burundi', 'lesotho', 'eswatini', 'comoros']
     },
     tier10_20: {
       multiplier: 0.20,
@@ -92,21 +92,128 @@ function runPlayConsoleAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
     return expandedCount;
   }
 
+  function getAllAvailableCountries() {
+    // Debug helper: Get all available country names from checkboxes
+    const checkboxes = document.querySelectorAll('mat-checkbox');
+    const countries = [];
+    checkboxes.forEach(checkbox => {
+      let label = checkbox.getAttribute('aria-label');
+      if (!label) {
+        const mainTextSpan = checkbox.querySelector('span.main-text');
+        if (mainTextSpan) {
+          label = mainTextSpan.textContent.trim();
+        }
+      }
+      if (label) {
+        countries.push(label);
+      }
+    });
+    return countries.sort();
+  }
+
+  function normalizeText(text) {
+    // Normalize Unicode characters, apostrophe variants, and convert to lowercase
+    return text
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')  // Remove diacritical marks
+      .replace(/[''`]/g, "'")           // Normalize all apostrophe variants to straight apostrophe
+      .toLowerCase()
+      .trim();
+  }
+
   function selectCountries(countryList) {
     const checkboxes = document.querySelectorAll('mat-checkbox');
     let selectedCount = 0;
+    const notFound = [];
 
+    // Normalize country list for matching (handle variations)
+    // First try exact match (case-insensitive), then normalized
+    const exactMatchList = countryList.map(c => c.toLowerCase().trim());
+    const normalizedList = countryList.map(c => normalizeText(c));
+    
     checkboxes.forEach(checkbox => {
-      const label = checkbox.getAttribute('aria-label');
-      if (label && countryList.includes(label.toLowerCase())) {
-        const isChecked = checkbox.getAttribute('aria-checked') === 'true';
-        if (!isChecked) {
-          toggleCheckbox(checkbox);
-          selectedCount++;
-          console.log(`  ✓ Selected: ${label}`);
+      // Try to get label from span.main-text first (most reliable for Google Play Console)
+      let label = null;
+      const mainTextSpan = checkbox.querySelector('span.main-text');
+      if (mainTextSpan) {
+        label = mainTextSpan.textContent.trim();
+      }
+      
+      // Fallback to aria-label if main-text not found
+      if (!label) {
+        label = checkbox.getAttribute('aria-label');
+      }
+      
+      if (label) {
+        const exactLabel = label.toLowerCase().trim();
+        const normalizedLabel = normalizeText(label);
+        
+        // Try exact match first (case-insensitive)
+        if (exactMatchList.includes(exactLabel)) {
+          const isChecked = checkbox.getAttribute('aria-checked') === 'true';
+          if (!isChecked) {
+            toggleCheckbox(checkbox);
+            selectedCount++;
+            console.log(`  ✓ Selected: ${label}`);
+          }
+        } else if (normalizedList.includes(normalizedLabel)) {
+          // Try normalized match (handles accented characters)
+          const isChecked = checkbox.getAttribute('aria-checked') === 'true';
+          if (!isChecked) {
+            toggleCheckbox(checkbox);
+            selectedCount++;
+            console.log(`  ✓ Selected: ${label} (normalized match)`);
+          }
+        } else {
+          // Try fuzzy matching for common variations
+          const matches = normalizedList.some(country => {
+            // Handle variations like "&" vs "and", parentheses, etc.
+            const countryNormalized = country.replace(/&/g, 'and').replace(/\([^)]*\)/g, '').trim();
+            const labelNormalized = normalizedLabel.replace(/&/g, 'and').replace(/\([^)]*\)/g, '').trim();
+            return countryNormalized === labelNormalized;
+          });
+          
+          if (matches) {
+            const isChecked = checkbox.getAttribute('aria-checked') === 'true';
+            if (!isChecked) {
+              toggleCheckbox(checkbox);
+              selectedCount++;
+              console.log(`  ✓ Selected: ${label} (fuzzy match)`);
+            }
+          }
         }
       }
     });
+
+    // Log countries that weren't found
+    countryList.forEach(country => {
+      const found = Array.from(checkboxes).some(checkbox => {
+        let label = checkbox.getAttribute('aria-label');
+        if (!label) {
+          const mainTextSpan = checkbox.querySelector('span.main-text');
+          if (mainTextSpan) {
+            label = mainTextSpan.textContent.trim();
+          }
+        }
+        if (!label) return false;
+        
+        const exactLabel = label.toLowerCase().trim();
+        const normalizedLabel = normalizeText(label);
+        const normalizedCountry = normalizeText(country);
+        
+        return exactLabel === country.toLowerCase().trim() ||
+               normalizedLabel === normalizedCountry ||
+               country.replace(/&/g, 'and').replace(/\([^)]*\)/g, '').trim().toLowerCase() === 
+               label.replace(/&/g, 'and').replace(/\([^)]*\)/g, '').trim().toLowerCase();
+      });
+      if (!found) {
+        notFound.push(country);
+      }
+    });
+
+    if (notFound.length > 0) {
+      console.log(`  ⚠️ Could not find checkboxes for: ${notFound.join(', ')}`);
+    }
 
     return selectedCount;
   }
@@ -156,6 +263,14 @@ function runPlayConsoleAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
       console.log('\nStep 1b: Expanding collapsed country sections...');
       expandCollapsedSections();
       await wait(500);
+
+      // Debug: Log all available countries (only on first tier to avoid spam)
+      if (i === 0) {
+        console.log('\nDebug: Available countries in Google Play Console:');
+        const availableCountries = getAllAvailableCountries();
+        console.log(availableCountries.slice(0, 20).join(', '), '... (showing first 20)');
+        console.log(`Total available countries: ${availableCountries.length}`);
+      }
 
       // Step 2: Select countries in the modal
       console.log('\nStep 2: Selecting countries in modal:');
