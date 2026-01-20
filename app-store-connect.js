@@ -10,7 +10,7 @@ function runAppStoreConnectAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
     },
     tier2_100: {
       multiplier: 1.0,
-      countries: ['USA', 'AUS', 'DNK', 'SWE', 'NLD', 'DEU', 'AUT', 'BEL', 'FIN', 'IRL', 'SGP', 'HKG', 'BRN', 'MAC', 'GBR', 'CAN'] // Added: Brunei, Macau, United Kingdom, Canada
+      countries: ['USA', 'AUS', 'DNK', 'SWE', 'NLD', 'DEU', 'AUT', 'BEL', 'FIN', 'IRL', 'SGP', 'HKG', 'BRN', 'MAC', 'GBR', 'CAN'] // Added: Brunei, Macau, United Kingdom, Canada. Note: NAM (North America region) is auto-selected by App Store Connect when both USA and CAN are selected, but we don't select it explicitly.
     },
     tier3_85: {
       multiplier: 0.85,
@@ -132,7 +132,14 @@ function runAppStoreConnectAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
       }
     });
 
-    const expectedSet = new Set(expectedCodes);
+    // NAM (North America region) is auto-selected by App Store Connect when both USA and CAN are selected
+    // Allow NAM if both USA and CAN are in the expected list
+    const allowsNAM = expectedCodes.includes('USA') && expectedCodes.includes('CAN');
+    const effectiveExpectedCodes = allowsNAM && !expectedCodes.includes('NAM') 
+      ? [...expectedCodes, 'NAM'] 
+      : expectedCodes;
+
+    const expectedSet = new Set(effectiveExpectedCodes);
     const checkedSet = new Set(checkedCodes);
 
     const unexpected = checkedCodes.filter(code => !expectedSet.has(code));
@@ -176,7 +183,14 @@ function runAppStoreConnectAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
       }
     });
 
-    const expectedSet = new Set(expectedCodes);
+    // NAM (North America region) is auto-selected by App Store Connect when both USA and CAN are selected
+    // Allow NAM if both USA and CAN are in the expected list
+    const allowsNAM = expectedCodes.includes('USA') && expectedCodes.includes('CAN');
+    const effectiveExpectedCodes = allowsNAM && !expectedCodes.includes('NAM') 
+      ? [...expectedCodes, 'NAM'] 
+      : expectedCodes;
+
+    const expectedSet = new Set(effectiveExpectedCodes);
     const foundSet = new Set(foundCodes);
 
     const unexpected = foundCodes.filter(code => !expectedSet.has(code));
