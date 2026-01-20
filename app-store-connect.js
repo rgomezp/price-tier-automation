@@ -10,11 +10,11 @@ function runAppStoreConnectAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
     },
     tier2_100: {
       multiplier: 1.0,
-      countries: ['USA', 'AUS', 'DNK', 'SWE', 'NLD', 'DEU', 'AUT', 'BEL', 'FIN', 'IRL', 'SGP', 'HKG', 'BRN', 'MAC'] // Added: Brunei, Macau
+      countries: ['USA', 'AUS', 'DNK', 'SWE', 'NLD', 'DEU', 'AUT', 'BEL', 'FIN', 'IRL', 'SGP', 'HKG', 'BRN', 'MAC', 'GBR', 'CAN'] // Added: Brunei, Macau, United Kingdom, Canada
     },
     tier3_85: {
       multiplier: 0.85,
-      countries: ['GBR', 'FRA', 'CAN', 'JPN', 'KOR', 'NZL', 'ISR']
+      countries: ['FRA', 'JPN', 'KOR', 'NZL', 'ISR']
     },
     tier4_70: {
       multiplier: 0.70,

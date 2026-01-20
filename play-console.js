@@ -10,11 +10,11 @@ function runPlayConsoleAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
     },
     tier2_100: {
       multiplier: 1.0,
-      countries: ['united states', 'australia', 'denmark', 'sweden', 'netherlands', 'germany', 'austria', 'belgium', 'finland', 'ireland', 'singapore', 'hong kong', 'macao', 'New countries / regions (EUR)', 'New countries / regions (USD)']
+      countries: ['united states', 'australia', 'denmark', 'sweden', 'netherlands', 'germany', 'austria', 'belgium', 'finland', 'ireland', 'singapore', 'hong kong', 'macao', 'New countries / regions (EUR)', 'New countries / regions (USD)', 'united kingdom', 'canada']
     },
     tier3_85: {
       multiplier: 0.85,
-      countries: ['united kingdom', 'france', 'canada', 'japan', 'south korea', 'new zealand', 'israel']
+      countries: ['france', 'japan', 'south korea', 'new zealand', 'israel']
     },
     tier4_70: {
       multiplier: 0.70,

@@ -192,8 +192,8 @@ if (document.readyState === 'loading') {
 // Tier country mappings (matching app-store-connect.js)
 const tierCountries = {
   tier1_110: ['CHE', 'NOR', 'ISL', 'LUX', 'QAT', 'ARE', 'KWT'],
-  tier2_100: ['USA', 'AUS', 'DNK', 'SWE', 'NLD', 'DEU', 'AUT', 'BEL', 'FIN', 'IRL', 'SGP', 'HKG', 'BRN', 'MAC'],
-  tier3_85: ['GBR', 'FRA', 'CAN', 'JPN', 'KOR', 'NZL', 'ISR'],
+  tier2_100: ['USA', 'AUS', 'DNK', 'SWE', 'NLD', 'DEU', 'AUT', 'BEL', 'FIN', 'IRL', 'SGP', 'HKG', 'BRN', 'MAC', 'GBR', 'CAN'],
+  tier3_85: ['FRA', 'JPN', 'KOR', 'NZL', 'ISR'],
   tier4_70: ['ITA', 'ESP', 'SAU', 'BHR', 'OMN', 'TWN', 'PRT', 'GRC', 'CYP', 'MLT'],
   tier5_60: ['EST', 'CZE', 'SVN', 'LTU', 'LVA', 'SVK', 'POL', 'HRV', 'HUN', 'CHL', 'URY', 'CRI', 'PAN'],
   tier6_50: ['ROU', 'BGR', 'SRB', 'MNE', 'MKD', 'ALB', 'BIH', 'RUS', 'BLR', 'UKR', 'MDA', 'TUR', 'MEX', 'BRA', 'ARG', 'CHN', 'MYS', 'THA'],
