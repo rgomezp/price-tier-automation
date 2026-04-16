@@ -38,7 +38,7 @@ function runPlayConsoleAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
     },
     tier9_25: {
       multiplier: 0.25,
-      countries: ['india', 'pakistan', 'bangladesh', 'nepal', 'bhutan', 'maldives', 'afghanistan', 'iraq', 'syria', 'yemen', 'palestine', 'kenya', 'tanzania', 'uganda', 'rwanda', 'ethiopia', 'ghana', 'nigeria', 'senegal', "Côte d'Ivoire", 'cameroon', 'angola', 'zambia', 'zimbabwe', 'mozambique', 'madagascar', 'malawi', 'benin', 'burkina faso', 'mali', 'niger', 'chad', 'sudan', 'south sudan', 'eritrea', 'djibouti', 'somalia', 'mauritania', 'gabon', 'congo - brazzaville', 'congo - kinshasa', 'central african republic', 'burundi', 'lesotho', 'eswatini', 'comoros']
+      countries: ['india', 'pakistan', 'bangladesh', 'nepal', 'bhutan', 'maldives', 'afghanistan', 'iraq', 'syria', 'yemen', 'palestine', 'kenya', 'tanzania', 'uganda', 'rwanda', 'ethiopia', 'ghana', 'nigeria', 'senegal', "Cote d'Ivoire", 'cameroon', 'angola', 'zambia', 'zimbabwe', 'mozambique', 'madagascar', 'malawi', 'benin', 'burkina faso', 'mali', 'niger', 'chad', 'sudan', 'south sudan', 'eritrea', 'djibouti', 'somalia', 'mauritania', 'gabon', 'congo - brazzaville', 'congo - kinshasa', 'central african republic', 'burundi', 'lesotho', 'eswatini', 'comoros']
     },
     tier10_20: {
       multiplier: 0.20,
@@ -116,7 +116,7 @@ function runPlayConsoleAutomation(BASE_USD_PRICE, SELECTED_TIERS) {
     return text
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')  // Remove diacritical marks
-      .replace(/[''`]/g, "'")           // Normalize all apostrophe variants to straight apostrophe
+      .replace(/[\u2018\u2019\u201B\u02BC\u02BB`]/g, "'")  // Normalize all apostrophe/quote variants to straight apostrophe
       .toLowerCase()
       .trim();
   }
